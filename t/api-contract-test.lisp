@@ -1,25 +1,53 @@
 (in-package #:cl-yaml-kit/test)
 
+(defun org-code-span-boundary-before-p (text position)
+  (or (zerop position)
+      (let ((character (char text (1- position))))
+        (or (find character '(#\Space #\Tab #\Newline #\Return))
+            (find character "-({'\"")))))
+
+(defun org-code-span-boundary-after-p (text position)
+  (or (= position (1- (length text)))
+      (let ((character (char text (1+ position))))
+        (or (find character '(#\Space #\Tab #\Newline #\Return))
+            (find character "-.,:!?;'\")}[\\]")))))
+
+(defun org-code-span-close (text open)
+  (loop for close = (position #\= text :start (1+ open))
+        while close
+        when (org-code-span-boundary-after-p text close)
+          return close))
+
+(defun org-code-span-texts (text)
+  (let ((spans '())
+        (position 0))
+    (loop
+      (let ((open (position #\= text :start position)))
+        (unless open
+          (return (nreverse spans)))
+        (if (org-code-span-boundary-before-p text open)
+            (let ((close (org-code-span-close text open)))
+              (if close
+                  (progn
+                    (push (subseq text (1+ open) close) spans)
+                    (setf position (1+ close)))
+                  (setf position (1+ open))))
+            (setf position (1+ open)))))))
+
 (defun api-documented-symbols ()
   (let ((text (uiop:read-file-string
                (asdf:system-relative-pathname
-                :cl-yaml-kit "docs/src/reference/api.md")))
-        (symbols nil)
-        (start 0))
-    (loop for open = (position #\` text :start start)
-          while open
-          for close = (position #\` text :start (1+ open))
-          while close
-          for token = (subseq text (1+ open) close)
-          for end = (position-if (lambda (character)
-                                  (find character '(#\Space #\Tab #\Comma)))
-                                token)
-          for name = (subseq token 0 end)
-          do (multiple-value-bind (symbol status)
-                 (find-symbol (string-upcase name) :yaml-kit)
-               (when (and symbol (eq status :external))
-                 (pushnew symbol symbols)))
-             (setf start (1+ close)))
+                :cl-yaml-kit "docs/src/reference/api.org")))
+        (symbols nil))
+    (dolist (token (org-code-span-texts text))
+      (let* ((end (position-if (lambda (character)
+                                 (find character '(#\Space #\Tab #\Comma)))
+                               token))
+             (name (subseq token 0 end)))
+        (multiple-value-bind (symbol status)
+            (find-symbol (string-upcase name) :yaml-kit)
+          (when (and symbol (eq status :external))
+            (pushnew symbol symbols)))))
     symbols))
 
 (defun external-api-symbols ()

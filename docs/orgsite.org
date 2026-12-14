@@ -1,0 +1,24 @@
+#+TITLE: cl-yaml-kit
+#+DESCRIPTION: YAML 1.2.2 reader and writer for Common Lisp
+#+SITE_URL: https://nerima-lisp.github.io/cl-yaml-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-yaml-kit
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- [[file:src/migration.org][Migration from v0.2.1 to v0.3.0]]
+- Guide
+  - [[file:src/guide/data-model.org][Data Model]]
+  - [[file:src/guide/pipeline.org][Pipeline]]
+  - [[file:src/guide/writing.org][Writing]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/api-structures.org][API Data Structures]]
+  - [[file:src/reference/api-format-editing.org][Format-Preserving Editing]]
+  - [[file:src/reference/architecture.org][Architecture]]
+  - [[file:src/reference/conditions.org][Conditions]]
+  - [[file:src/reference/conformance.org][Conformance]]
+- Project
+  - [[file:src/project/development.org][Development]]
+  - [[file:src/project/development/testing.org][Testing]]
+  - [[file:src/project/development/benchmarking.org][Benchmarking]]
+  - [[file:src/project/development/coverage.org][Coverage]]

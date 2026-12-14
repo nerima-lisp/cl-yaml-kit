@@ -1,0 +1,4 @@
+#+TITLE: cl-yaml-kit
+=cl-yaml-kit= is a Common Lisp reader and writer for YAML 1.2.2. It exposes value, representation-node, and event APIs, with Core, JSON, and Failsafe schema selection.
+
+Start with [[file:getting-started.org][Getting Started]], then use the [[file:reference/api.org][API Reference]] for exported symbols. The [[file:guide/data-model.org][Data Model]] and [[file:guide/writing.org][Writing]] pages describe the value and output contracts. Conformance measurements and known gaps are recorded in [[file:reference/conformance.org][Conformance]].

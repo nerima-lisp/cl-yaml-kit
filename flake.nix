@@ -3,7 +3,12 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.6.1";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     cl-weave = {
@@ -49,6 +54,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-weave,
       cl-regex-kit,
       cl-codec-kit,
@@ -106,6 +112,7 @@
       timeoutSeconds = 1200;
       killAfterSeconds = 30;
       docs.root = ./docs;
+      docs.orgsite = orgsite;
       treefmt.evalModule = treefmt-nix.lib.evalModule;
       extraOutputs = ctx: {
         checks.paredit-lint =
@@ -174,7 +181,7 @@
         ctx:
         let
           docsSite = ctx.generated.packages.docs.overrideAttrs (old: {
-            buildPhase = limitCommand "mkdocs build" old.buildPhase;
+            buildPhase = limitCommand "orgsite build" old.buildPhase;
           });
         in
         {
